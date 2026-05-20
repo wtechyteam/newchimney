@@ -77,6 +77,10 @@ h5, h6,
     .navbar-custom .navbar-brand img {
         max-height: 60px; /* Smaller logo on mobile to prevent overlap with hamburger */
     }
+    .navbar-custom .container {
+    display:flex;
+    flex-direction : row-reverse !important ;
+}
 }
 .navbar-custom.navbar-shrink .navbar-brand img {
     max-height: 80px;
@@ -137,6 +141,33 @@ h5, h6,
     background-color: rgba(240, 244, 248, 0.05);
     color: #f0f4f8; /* Light blue text */
     padding-left: 25px;
+}
+
+.navbar-custom .dropdown-menu-services {
+    max-height: 70vh;
+    overflow-y: auto;
+}
+
+.services-section .services-list {
+    font-size: 1.1em;
+    line-height: 2;
+}
+
+.services-section .services-list li {
+    color: #f0f4f8;
+    font-weight: 600;
+}
+
+.services-section .services-list a {
+    color: #f0f4f8;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.services-section .services-list a:hover,
+.services-section .services-list a:focus {
+    color: #f7b733;
+    text-decoration: underline;
 }
 
 /* CTA Button Styling */
@@ -304,12 +335,20 @@ button[type="submit"].btn:hover {
     text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
 }
 
+/* Page title hero — background was previously in main.css */
+#head,
+#head.secondary {
+    background-color: #102a43;
+    background-image: url('../images/brickChimneyCap.webp');
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-size: cover;
+}
+
 /* Fix for Service Pages Hero */
 #head.secondary {
     min-height: 600px !important;
     margin-top: 80px !important;
-    background-position: center !important;
-    background-size: cover !important;
     background-attachment: scroll !important;
     display: flex !important;
     align-items: center !important;
@@ -490,11 +529,10 @@ button[type="submit"].btn:hover {
 /* Intro/About Section */
 .intro-section {
     padding: 60px 0;
-    background-color: #102a43; /* Deep blue background */
-    background-image: url(assets/images/brick-wall.png);
+    background-color: #102a43;
+    background-image: url(../images/brick-wall.png);
     background-repeat: repeat;
-    opacity: 0.7;
-    border-top: 1px solid #486581; /* Mid blue border */
+    border-top: 1px solid #486581;
 }
 
 /* Footer */
@@ -676,4 +714,283 @@ button[type="submit"].btn:hover {
         height: 30px;
     }
     
+}
+ 
+
+@media only screen and (max-width: 480px) {
+    .navbar-custom .container {
+        flex-direction: row-reverse !important;
+    }
+}
+
+/* Mobile hamburger menu */
+.navbar-custom .navbar-toggler {
+    border-color: rgba(240, 244, 248, 0.5);
+    padding: 0.35rem 0.6rem;
+    z-index: 10;
+}
+
+.navbar-custom .navbar-toggler:focus {
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(240, 244, 248, 0.35);
+}
+
+.navbar-custom .navbar-collapse {
+    margin-top: 0.5rem;
+}
+
+@media (max-width: 991px) {
+    .navbar-custom .navbar-nav .nav-link {
+        padding: 12px 15px;
+    }
+
+    .navbar-custom .dropdown-menu {
+        border: none;
+        box-shadow: none;
+        padding-left: 1rem;
+    }
+
+    .nav-cta {
+        margin-left: 0 !important;
+        margin-top: 0 !important;
+        display: inline-block;
+        text-align: center;
+    }
+}
+
+/* Active navigation states */
+.navbar-custom .nav-item.active > .nav-link,
+.navbar-custom .dropdown-item.active {
+    color: #f0f4f8 !important;
+}
+
+.navbar-custom .dropdown-item.active {
+    background-color: rgba(240, 244, 248, 0.08);
+    font-weight: 700;
+}
+
+.navbar-custom .nav-item.dropdown.active > .nav-link {
+    color: #f0f4f8;
+}
+
+/* Legacy inner pages (about, contact, locations) */
+.page-content {
+    padding: 60px 0;
+}
+
+body > .container {
+    padding-top: 40px;
+    padding-bottom: 60px;
+}
+
+.maincontent {
+    margin-bottom: 30px;
+}
+
+.sidebar {
+    padding-top: 36px;
+    padding-bottom: 30px;
+}
+
+.sidebar fieldset {
+    border-color: #486581 !important;
+    background: rgba(36, 59, 83, 0.5);
+}
+
+.maincontent table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 1.5rem;
+    color: #f0f4f8;
+}
+
+.maincontent table th,
+.maincontent table td {
+    padding: 8px 12px;
+    border: 1px solid #486581;
+}
+
+.maincontent table thead tr {
+    background-color: #486581;
+}
+
+.maincontent img,
+.section-content img,
+.intro-section img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Gallery page overrides for Mobirise compatibility */
+.mbr-gallery,
+.mbr-section {
+    color: #f0f4f8;
+}
+
+.mbr-gallery .modal-backdrop {
+    z-index: 1040;
+}
+
+/* Prevent horizontal overflow on small screens */
+img, video, iframe {
+    max-width: 100%;
+}
+
+.container-fluid {
+    padding-left: 15px;
+    padding-right: 15px;
+}
+
+/* Simple image gallery (new-gallery.html) */
+.gallery-page-section {
+    padding: 40px 0 60px;
+    background-color: #102a43;
+}
+
+.gallery-thumb-grid .gallery-thumb {
+    cursor: pointer;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 2px solid #486581;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.gallery-thumb-grid .gallery-thumb:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+    border-color: #829ab1;
+}
+
+.gallery-thumb-grid img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+}
+
+#galleryModal.modal {
+    display: none;
+    position: fixed;
+    z-index: 1050;
+    padding-top: 80px;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.92);
+}
+
+#galleryModal .modal-content {
+    position: relative;
+    background-color: transparent;
+    margin: auto;
+    padding: 0;
+    width: 92%;
+    max-width: 1100px;
+}
+
+#galleryModal .close {
+    color: #fff;
+    position: fixed;
+    top: 90px;
+    right: 24px;
+    font-size: 40px;
+    font-weight: bold;
+    z-index: 1060;
+    cursor: pointer;
+}
+
+#galleryModal .mySlides {
+    display: none;
+    text-align: center;
+}
+
+#galleryModal .mySlides img {
+    max-height: 70vh;
+    width: auto;
+    max-width: 100%;
+    margin: 0 auto;
+}
+
+#galleryModal .prev,
+#galleryModal .next {
+    cursor: pointer;
+    position: absolute;
+    top: 50%;
+    padding: 16px;
+    margin-top: -30px;
+    color: #fff;
+    font-weight: bold;
+    font-size: 24px;
+    background: rgba(0, 0, 0, 0.5);
+    border-radius: 4px;
+    user-select: none;
+}
+
+#galleryModal .next {
+    right: 0;
+}
+
+#galleryModal .prev {
+    left: 0;
+}
+
+#galleryModal .numbertext {
+    color: #bcccdc;
+    font-size: 14px;
+    padding: 8px 12px;
+}
+
+#galleryModal .caption-container {
+    text-align: center;
+    background-color: rgba(16, 42, 67, 0.9);
+    padding: 12px;
+    color: #f0f4f8;
+    margin-top: 10px;
+    border-radius: 6px;
+}
+
+#galleryModal .demo-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 16px;
+}
+
+#galleryModal .demo-row img.demo {
+    width: 80px;
+    height: 60px;
+    object-fit: cover;
+    opacity: 0.6;
+    cursor: pointer;
+    border: 2px solid transparent;
+    border-radius: 4px;
+}
+
+#galleryModal .demo-row img.demo.active,
+#galleryModal .demo-row img.demo:hover {
+    opacity: 1;
+    border-color: #FFA500;
+}
+
+@media (max-width: 768px) {
+    .maincontent .float-md-left,
+    .maincontent .float-md-right {
+        float: none !important;
+        margin: 0 0 1rem 0 !important;
+        max-width: 100% !important;
+        display: block;
+    }
+
+    .gallery-thumb-grid img {
+        height: 160px;
+    }
+
+    #galleryModal .prev,
+    #galleryModal .next {
+        font-size: 18px;
+        padding: 10px;
+    }
 }
