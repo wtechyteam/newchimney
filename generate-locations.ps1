@@ -30,8 +30,6 @@ function Get-DropdownNav([string]$activeSlug) {
     return ($lines -join "`n")
 }
 
-$navPattern = '(?s)                        <motion class="dropdown-menu">\r?\n                            <a href="newnan\.html".*?                            <a href="atlanta\.html" class="dropdown-item(?: active)?">Chimney Services in Atlanta</a>\r?\n                        </div>'
-
 $navPattern = '(?s)                        <div class="dropdown-menu">\r?\n                            <a href="newnan\.html".*?                            <a href="atlanta\.html" class="dropdown-item(?: active)?">Chimney Services in Atlanta</a>\r?\n                        </div>'
 
 foreach ($loc in $locations) {
@@ -41,6 +39,10 @@ foreach ($loc in $locations) {
     $content = $content.Replace('Fairburn', $loc.Name)
     $content = $content.Replace('FAIRBURN', $loc.Name.ToUpper())
     $content = $content.Replace('https://customchimneycaps.net/fairburn', "https://customchimneycaps.net/$($loc.Slug)")
+    # Global "Fairburn" -> county name also changed the Fairburn nav label; restore it.
+    $badFairburnNav = "<a href=`"fairburn.html`" class=`"dropdown-item`">Chimney Services in $($loc.Name)</a>"
+    $goodFairburnNav = "<a href=`"fairburn.html`" class=`"dropdown-item`">Chimney Services in Fairburn</a>"
+    $content = $content.Replace($badFairburnNav, $goodFairburnNav)
     $outPath = Join-Path $PSScriptRoot "$($loc.Slug).html"
     [System.IO.File]::WriteAllText($outPath, $content, [System.Text.UTF8Encoding]::new($false))
     Write-Host "Wrote $($loc.Slug).html"
